@@ -23,6 +23,7 @@ function runBoot(boot) {
   const cursor = document.createElement("span");
   cursor.className = "cursor";
   boot.querySelectorAll(".type").forEach((el) => { el.dataset.text = el.textContent; });
+  lastLogin(boot.querySelector("#last-login"));
 
   // le clavier de l'ordinateur va dans l'invite ; sur mobile, pas de clavier qui surgit tout seul
   const focus = () => {
@@ -160,4 +161,21 @@ function runBoot(boot) {
     }
     ready();
   })();
+}
+
+/* Last login, comme ssh : la date et l'IP de la visite précédente de ce navigateur.
+   Gardées dans son localStorage seulement ; rien n'est envoyé nulle part. */
+function lastLogin(line) {
+  let prev = null;
+  try { prev = JSON.parse(localStorage.getItem("lastLogin")); } catch {}
+  if (prev && typeof prev.t === "number") {
+    const [day, mon, date, year, time] = new Date(prev.t).toString().split(" ");
+    line.textContent = `Last login: ${day} ${mon} ${date.replace(/^0/, " ")} ${time} ${year}`
+      + (typeof prev.ip === "string" ? ` from ${prev.ip}` : "");
+  } else {
+    line.remove();   // première visite : ssh n'affiche rien non plus
+  }
+  const save = (ip) => { try { localStorage.setItem("lastLogin", JSON.stringify({ t: Date.now(), ip })); } catch {} };
+  // l'IP vue par Cloudflare, sur le même domaine ; hors Cloudflare (en local), pas d'IP
+  fetch("/cdn-cgi/trace").then((r) => (r.ok ? r.text() : "")).then((t) => save(/^ip=(.+)$/m.exec(t)?.[1])).catch(() => save());
 }
