@@ -218,8 +218,8 @@ footer a:hover {
 .screen :is(a, button[data-cat]):hover { text-decoration: underline; }
 @media (pointer: coarse) { .screen .l:has(> button[data-cat]) { padding: 6px 0; } }   /* cibles assez grandes au doigt */
 .screen .in { padding-left: 2ch; }   /* retrait gardé quand la ligne passe à la suivante */
-.screen .logo { color: #7ee787; }
-.fetch { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 3ch; }   /* fastfetch */
+.screen .logo img { display: block; width: auto; height: 12.5em; }   /* 10 lignes de 1.25em : de twild@bash à Status */
+.fetch { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 3ch; margin-top: 1.25em; }   /* fastfetch, une ligne vide sous la commande */
 .fetch-info { flex: 1 1 31ch; }
 
 /* le vrai champ est invisible : on voit le texte tapé (.typed) et le curseur bloc de l'intro */
