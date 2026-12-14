@@ -151,7 +151,7 @@ footer a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Écran de démarrage (proposal.html) : texte HTML animé par script.js
+   Terminal d'accueil : texte HTML animé par script.js, puis « cd <dossier> »
    -------------------------------------------------------------------------- */
 
 .boot-screen {
@@ -164,14 +164,9 @@ footer a:hover {
     radial-gradient(rgba(255, 255, 255, .05) 1.2px, transparent 1.2px) 0 0 / 28px 28px,
     var(--bg);
   color: #e6edf3;
-  font-size: clamp(7px, calc((100vw - 32px) / 48), 15px);
+  font-size: clamp(7px, calc((100vw - 32px) / 34), 15px);   /* 56 colonnes tiennent */
   line-height: 1.25;
-  transition: opacity .6s ease, visibility .6s;
-  /* filet de sécurité : si le script ne tourne pas, l'écran s'efface seul */
-  animation: boot-failsafe 0s 40s forwards;
 }
-@keyframes boot-failsafe { to { opacity: 0; visibility: hidden; } }
-.boot-screen.done { opacity: 0; visibility: hidden; }
 
 .screen {
   width: 80ch;
@@ -179,18 +174,17 @@ footer a:hover {
   height: calc(100vh - 32px);   /* tout l'écran, comme un vrai terminal */
   height: calc(100dvh - 32px);
   overflow: hidden;
-  display: none;
 }
-.screen.on { display: block; }
 .screen .l { white-space: pre; min-height: 1.25em; display: none; }
 .screen .l.on { display: block; }
 
-.boot-screen .faint { color: #484f58; }
-.boot-screen .dim   { color: #8b949e; }
-.boot-screen .ok    { color: #7ee787; }
-.boot-screen .info  { color: #79c0ff; }
-.boot-screen .warn  { color: #ffa657; }
-.boot-screen .err   { color: #ff7b72; }
+/* couleurs du terminal, aussi utilisées par les sections */
+.faint { color: #484f58; }
+.dim   { color: #8b949e; }
+.ok    { color: #7ee787; }
+.info  { color: #79c0ff; }
+.warn  { color: #ffa657; }
+.err   { color: #ff7b72; }
 
 .cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: text-bottom; background: currentColor; color: #e6edf3; }
 .cursor.blink { animation: blink 1s steps(1) infinite; }
@@ -208,12 +202,123 @@ footer a:hover {
   cursor: pointer;
 }
 .boot-skip:hover, .boot-skip:focus-visible { color: var(--fg); }
+.boot-screen.ready .boot-skip { display: none; }
 
-html.booting { overflow: hidden; }
-html.booted main, html.booted footer { animation: page-in .8s ease both; }
+/* dossiers cliquables et invite de commande */
+.screen a { color: #79c0ff; font-weight: 700; text-decoration: none; }
+.screen a:hover { text-decoration: underline; }
+.screen input {
+  width: 30ch;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+  caret-color: #e6edf3;
+}
+@media (pointer: coarse) { .screen nav .l { padding: 6px 0; } }   /* cibles assez grandes au doigt */
+
+/* une seule section visible, celle de l'adresse (#about…) ; sans elle, le terminal */
+.page { display: none; }
+.page:target { display: block; animation: page-in .5s ease both; }
+body:has(.page:target) .boot-screen,
+body:not(:has(.page:target)) :is(.bar, footer) { display: none; }
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .boot-screen { display: none; }
-  html.booted main, html.booted footer { animation: none; }
+  .page:target { animation: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Sections (<body class="p">) : about, portfolio, resume, journey, contact
+   -------------------------------------------------------------------------- */
+
+/* tout à gauche, comme un terminal */
+.p main {
+  max-width: none;
+  margin: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(64px, 10vw, 112px);
+  padding: 56px 24px 80px;
+}
+.p section { max-width: 880px; scroll-margin-top: 72px; }
+.p footer { text-align: left; }
+.p p { margin: 0; }
+
+.p main a, .bar a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+.p main a:hover { border-color: rgba(255, 255, 255, .5); }
+.p :focus-visible { outline: 1px solid rgba(255, 255, 255, .5); outline-offset: 3px; }
+
+/* Barre du haut, façon tmux */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 24px;
+  font-size: 13px;
+  background: rgba(9, 9, 11, .85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.bar a { border: 0; color: var(--dim); }
+.bar a:hover { color: var(--fg); }
+.bar .bar-me { color: #7ee787; }
+.bar nav { display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.bar-status { margin-left: auto; color: var(--dim); white-space: nowrap; }
+@media (max-width: 760px) { .bar-status { display: none; } }
+
+/* Titres : une invite de commande */
+.prompt { font: inherit; margin: 0 0 28px; }
+.p h3 { font: inherit; color: #79c0ff; margin: 40px 0 16px; }
+.p h3:first-of-type { margin-top: 0; }
+
+/* Paires clé / valeur */
+.kv { margin: 0; display: grid; gap: 4px; }
+.kv div { display: grid; grid-template-columns: 10ch 1fr; gap: 16px; }
+.kv dt { color: var(--dim); }
+.kv dd { margin: 0; }
+.p p + .kv { margin-top: 20px; }
+
+/* whoami, façon neofetch */
+.fetch { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 48px; }
+.fetch-logo { margin: 0; font: inherit; line-height: 1.15; color: #7ee787; }
+.fetch-name { font: 700 22px/1.3 var(--f); margin: 0; }
+.fetch-name .dim { font-weight: 400; font-size: 15px; }
+.fetch .kv dt { color: #7ee787; }
+.p .actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.p main a.btn { border: 0; padding: 2px 4px; margin-left: -4px; }
+.p main a.btn:hover { background: var(--fg); color: var(--bg); }
+.bio { margin-top: 36px; max-width: 68ch; display: grid; gap: 14px; }
+.stats { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 48px; color: var(--dim); }
+.stats b { display: block; font-size: 28px; line-height: 1.2; color: var(--fg); }
+
+
+/* Projets, façon ls -l */
+.ls { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px dashed rgba(255, 255, 255, .12); }
+.ls li { padding: 18px 0; border-bottom: 1px dashed rgba(255, 255, 255, .12); }
+.ls-head { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.ls-head .tag { color: #ffa657; min-width: 6ch; }
+.p .ls-desc { margin: 6px 0 8px; max-width: 68ch; }
+.ls-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--dim); }
+
+/* CV : une frise */
+.tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.tl li { display: grid; grid-template-columns: 16ch 1fr; gap: 2px 24px; }
+.tl .when { color: var(--dim); }
+.tl p { margin-top: 4px; }
+@media (max-width: 640px) { .tl li { grid-template-columns: 1fr; } }
+
+/* Parcours, façon git log */
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+
+.p .end { margin-top: 32px; }

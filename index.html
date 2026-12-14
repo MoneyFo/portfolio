@@ -11,106 +11,226 @@
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/script.js"></script>
 </head>
-<body>
+<body class="p">
 
   <!-- ======================================================================
-       Écran de démarrage
+       Terminal d'accueil
        Chaque <div class="l"> est une ligne : modifie, ajoute ou supprime-les.
        Couleurs : faint (gris foncé) · dim (gris) · ok (vert) · info (bleu)
                   · warn (orange) · err (rouge) ; sans classe = blanc.
        data-wait="1.2" : secondes d'attente avant la ligne (sinon : rapide).
        <span class="type"> : texte tapé lettre par lettre
                              (data-speed = secondes par lettre, 0.07 par défaut).
-       Chaque <div class="screen"> efface l'écran précédent.
+       Les dossiers listés par « ll » sont des liens vers les sections plus bas
+       (#about…) : on y entre en cliquant ou en tapant « cd about ».
        ====================================================================== -->
-  <div id="boot" class="boot-screen" role="dialog" aria-label="Intro">
-
-    <div class="screen" aria-hidden="true">
-      <div class="l" data-wait="0"><span class="faint">[    0.270442]</span> kernel: version 6.8.0-orbit (gcc 13.2.0) #1 SMP PREEMPT</div>
-      <div class="l" data-wait="0"><span class="faint">[    0.479758]</span> Command line: root=/dev/nvme0n1p2 ro quiet splash</div>
-      <div class="l" data-wait="0"><span class="faint">[    0.850744]</span> BIOS-e820: [mem 0x0000000000100000-0x00000000bfffffff] usable</div>
-      <div class="l" data-wait="0"><span class="faint">[    1.148638]</span> smpboot: Allowing 16 CPUs, 0 hotplug CPUs</div>
-      <div class="l"><span class="faint">[    1.389275]</span> Memory: 32611204K/33452032K available</div>
-      <div class="l"><span class="faint">[    1.669173]</span> ACPI: Core revision 20230628</div>
-      <div class="l"><span class="faint">[    1.888099]</span> nvme nvme0: 8/0/0 default/read/poll queues</div>
-      <div class="l"><span class="faint">[    2.270923]</span>  nvme0n1: p1 p2 p3</div>
-      <div class="l"><span class="faint">[    2.423723]</span> EXT4-fs (nvme0n1p2): mounted filesystem with ordered data mode</div>
-      <div class="l" data-wait="0.5">[  <span class="ok">OK</span>  ] Reached target Local File Systems.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started Journal Service.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started Load Kernel Modules.</div>
-      <div class="l dim">         Starting Network Manager...</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started Network Manager.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Reached target Network.</div>
-      <div class="l dim">         Starting OpenSSH server daemon...</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started OpenSSH server daemon.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started Daily apt download activities.</div>
-      <div class="l">[ <span class="warn">WARN</span> ] thermald: cpu0 running above 85C, throttling</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started Docker Application Container Engine.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started PostgreSQL 16 database server.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started Redis in-memory data store.</div>
-      <div class="l dim">         Starting Time &amp; Date Service...</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started Time &amp; Date Service.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Mounted /srv/data.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started Periodic Command Scheduler.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Started User Login Management.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Reached target Multi-User System.</div>
-      <div class="l">[  <span class="ok">OK</span>  ] Reached target Graphical Interface.</div>
-    </div>
-
-    <div class="screen" aria-hidden="true">
-      <div class="l" data-wait="0.8"></div>
-      <div class="l" data-wait="0">orbit-os 4.2 LTS <span class="info">devbox</span> <span class="dim">tty1</span></div>
-      <div class="l" data-wait="0"></div>
-      <div class="l" data-wait="0.6">devbox login: <span class="type ok" data-speed="0.22">twild</span></div>
-      <div class="l" data-wait="0.6">Password: </div>
-      <div class="l dim" data-wait="1.4">Last login: Sat Oct 17 22:14:09 2026 from 10.0.4.12</div>
-      <div class="l" data-wait="0"></div>
-      <div class="l" data-wait="0"><span class="dim">  System load: </span>0.42<span class="dim">     Processes:    </span>318</div>
-      <div class="l" data-wait="0"><span class="dim">  Usage of /:  </span>41.7% of 915GB<span class="dim">  Users logged in: </span>1</div>
-      <div class="l" data-wait="0"><span class="dim">  Memory usage: </span>12%<span class="dim">          IPv4 address: </span>10.0.4.27</div>
-      <div class="l" data-wait="0"></div>
-      <div class="l" data-wait="0">  <span class="warn">3 updates</span><span class="dim"> can be applied immediately.</span></div>
-      <div class="l" data-wait="0"></div>
-      <div class="l" data-wait="0.4"><span class="ok">twild@bash</span>:<span class="info">~</span>$ <span class="type" data-speed="0.09">cd portfolio</span></div>
+  <div id="boot" class="boot-screen" aria-label="Terminal">
+    <div class="screen">
+      <div aria-hidden="true">
+        <div class="l" data-wait="0"></div>
+        <div class="l" data-wait="0">orbit-os 4.2 LTS <span class="info">devbox</span> <span class="dim">tty1</span></div>
+        <div class="l" data-wait="0"></div>
+        <div class="l" data-wait="0.6">devbox login: <span class="type ok" data-speed="0.22">twild</span></div>
+        <div class="l" data-wait="0.6">Password: </div>
+        <div class="l dim" data-wait="1.4">Last login: Sat Oct 17 22:14:09 2026 from 10.0.4.12</div>
+        <div class="l" data-wait="0"></div>
+        <div class="l" data-wait="0"><span class="dim">  System load: </span>0.42<span class="dim">     Processes:    </span>318</div>
+        <div class="l" data-wait="0"><span class="dim">  Usage of /:  </span>41.7% of 915GB<span class="dim">  Users logged in: </span>1</div>
+        <div class="l" data-wait="0"><span class="dim">  Memory usage: </span>12%<span class="dim">          IPv4 address: </span>10.0.4.27</div>
+        <div class="l" data-wait="0"></div>
+        <div class="l" data-wait="0">  <span class="warn">3 updates</span><span class="dim"> can be applied immediately.</span></div>
+        <div class="l" data-wait="0"></div>
+        <div class="l" data-wait="0.4"><span class="ok">twild@bash</span>:<span class="info">~</span>$ <span class="type" data-speed="0.12">ll</span></div>
+        <div class="l" data-wait="0.3">total 20</div>
+      </div>
+      <nav aria-label="Folders">
+        <div class="l"><span class="dim">drwxr-xr-x 2 twild twild 4096 Dec 12 10:00</span> <a href="#about">about/</a></div>
+        <div class="l"><span class="dim">drwxr-xr-x 2 twild twild 4096 Dec 12 10:00</span> <a href="#portfolio">portfolio/</a></div>
+        <div class="l"><span class="dim">drwxr-xr-x 2 twild twild 4096 Dec 12 10:00</span> <a href="#resume">resume/</a></div>
+        <div class="l"><span class="dim">drwxr-xr-x 2 twild twild 4096 Dec 12 10:00</span> <a href="#journey">journey/</a></div>
+        <div class="l"><span class="dim">drwxr-xr-x 2 twild twild 4096 Dec 12 10:00</span> <a href="#contact">contact/</a></div>
+      </nav>
+      <div class="l dim" data-wait="0.4"># type "cd about" then enter, or click a folder</div>
+      <div id="out" aria-live="polite"></div>
+      <label class="l" data-wait="0"><span class="ps1"><span class="ok">twild@bash</span>:<span class="info">~</span>$ </span><input id="cmd" type="text" aria-label="Command, for example cd about" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></label>
     </div>
 
     <button class="boot-skip" type="button">skip ›</button>
   </div>
-  <noscript><style>#boot { display: none; }</style></noscript>
+  <noscript><style>.screen .l { display: block; } .screen label, .boot-skip { display: none; }</style></noscript>
+
+  <!-- ======================================================================
+       PROTOTYPE : toutes les infos ci-dessous sont fictives, à remplacer.
+       Une seule section est visible à la fois : celle de l'adresse (#about…).
+       Les liens sans adresse sont à compléter.
+       ====================================================================== -->
+
+  <header class="bar">
+    <a class="bar-me" href="#">[twild]</a>
+    <nav aria-label="Sections">
+      <a href="#"><span class="dim">0:</span>~</a>
+      <a href="#about"><span class="dim">1:</span>about</a>
+      <a href="#portfolio"><span class="dim">2:</span>portfolio</a>
+      <a href="#resume"><span class="dim">3:</span>resume</a>
+      <a href="#journey"><span class="dim">4:</span>journey</a>
+      <a href="#contact"><span class="dim">5:</span>contact</a>
+    </nav>
+    <span class="bar-status"><span class="ok">●</span> open to internships</span>
+  </header>
 
   <main>
-    <!-- Machine à écrire -->
-    <ascii-art class="tw" src="/pieces/typewriter.js" options='{"prefix":"","phrases":["language i try to speak."]}' aria-label="language i try to speak."></ascii-art>
 
-    <!-- Langages : le nom apparaît au survol -->
-    <div class="langs">
-      <div class="float" tabindex="0">
-        <ascii-art piece="c" options='{"shine":5}' aria-label="Logo C en ASCII animé"></ascii-art>
-        <span class="name" aria-hidden="true">C</span>
+    <!-- Qui je suis : fiche façon neofetch -->
+    <section class="page" id="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="prompt"><span class="ok">twild@bash</span>:<span class="info">~/about</span>$ whoami</h2>
+      <div class="fetch">
+        <pre class="fetch-logo" aria-hidden="true">██████████  ██      ██
+    ██      ██      ██
+    ██      ██  ██  ██
+    ██      ████  ████
+    ██      ██      ██</pre>
+        <div class="fetch-info">
+          <h1 class="fetch-name">Wild Tamatoa <span class="dim">· twild</span></h1>
+          <p class="dim" aria-hidden="true">──────────────────────────</p>
+          <dl class="kv">
+            <div><dt>role</dt><dd>web &amp; systems developer · student</dd></div>
+            <div><dt>location</dt><dd>Tahiti, French Polynesia <span class="dim">(UTC−10)</span></dd></div>
+            <div><dt>studies</dt><dd>BSc Computer Science · year 2</dd></div>
+            <div><dt>status</dt><dd><span class="ok">●</span> open to internships, summer 2027</dd></div>
+          </dl>
+          <p class="actions">
+            <a class="btn" href="/cv.pdf">[ download cv ]</a>
+            <a class="btn" href="#contact">[ get in touch ]</a>
+          </p>
+        </div>
       </div>
-      <div class="float" tabindex="0">
-        <ascii-art piece="java" options='{"shine":5}' aria-label="Logo Java en ASCII animé"></ascii-art>
-        <span class="name" aria-hidden="true">Java</span>
+      <div class="bio">
+        <p>I'm a second-year computer science student in Tahiti. I like small, fast software: command-line tools, websites without a build step, and the homelab that boots at the top of this page.</p>
+        <p>Most of my code is C, Python and JavaScript. Right now I'm learning Linux administration and network security, and I'm looking for an internship for summer 2027.</p>
       </div>
-      <div class="float" tabindex="0">
-        <ascii-art piece="javascript" options='{"shine":5}' aria-label="Logo JavaScript en ASCII animé"></ascii-art>
-        <span class="name" aria-hidden="true">JavaScript</span>
-      </div>
-      <div class="float" tabindex="0">
-        <ascii-art piece="php" options='{"shine":5}' aria-label="Logo PHP en ASCII animé"></ascii-art>
-        <span class="name" aria-hidden="true">PHP</span>
-      </div>
-      <div class="float" tabindex="0">
-        <ascii-art piece="python" options='{"shine":5}' aria-label="Logo Python en ASCII animé"></ascii-art>
-        <span class="name" aria-hidden="true">Python</span>
-      </div>
-    </div>
+      <ul class="stats">
+        <li><b>6</b> projects</li>
+        <li><b>5</b> languages</li>
+        <li><b>1</b> homelab</li>
+        <li><b>1</b> internship</li>
+      </ul>
+    </section>
+
+    <!-- Projets : une ligne par projet, façon ls -l -->
+    <section class="page" id="portfolio" aria-labelledby="portfolio-title">
+      <h2 id="portfolio-title" class="prompt"><span class="ok">twild@bash</span>:<span class="info">~/portfolio</span>$ ls -l</h2>
+      <p class="dim">total 6</p>
+      <ul class="ls">
+        <li>
+          <p class="ls-head"><span class="dim">drwxr-xr-x</span> <span class="tag">lab</span> <span class="dim">2026</span> <b class="info">devbox/</b></p>
+          <p class="ls-desc">My homelab on a second-hand mini PC: Docker, PostgreSQL, Redis and a reverse proxy. It's the machine that boots at the top of this page.</p>
+          <p class="ls-foot"><span>docker · linux · postgres</span> <a>[notes]</a></p>
+        </li>
+        <li>
+          <p class="ls-head"><span class="dim">drwxr-xr-x</span> <span class="tag">app</span> <span class="dim">2026</span> <b class="info">reef-watch/</b></p>
+          <p class="ls-desc">A dashboard that plots lagoon water temperature from open buoy data and flags heat spikes before coral bleaching.</p>
+          <p class="ls-foot"><span>python · flask · charts</span> <a>[source]</a> <a>[demo]</a></p>
+        </li>
+        <li>
+          <p class="ls-head"><span class="dim">drwxr-xr-x</span> <span class="tag">site</span> <span class="dim">2026</span> <b class="info">wildtamatoa.com/</b></p>
+          <p class="ls-desc">This website: a login terminal you cd around in, no build step. Hosted on Cloudflare Pages.</p>
+          <p class="ls-foot"><span>html · css · js</span> <a>[source]</a></p>
+        </li>
+        <li>
+          <p class="ls-head"><span class="dim">drwxr-xr-x</span> <span class="tag">school</span> <span class="dim">2025</span> <b class="info">tiny-shell/</b></p>
+          <p class="ls-desc">A small Unix shell: pipes, redirections, background jobs and command history, in about 900 lines.</p>
+          <p class="ls-foot"><span>c · unix</span> <a>[source]</a></p>
+        </li>
+        <li>
+          <p class="ls-head"><span class="dim">drwxr-xr-x</span> <span class="tag">app</span> <span class="dim">2025</span> <b class="info">fare-booking/</b></p>
+          <p class="ls-desc">Booking site for a guesthouse in Moorea: rooms, availability calendar and an admin panel for the owners.</p>
+          <p class="ls-foot"><span>php · mysql</span> <a>[source]</a></p>
+        </li>
+        <li>
+          <p class="ls-head"><span class="dim">drwxr-xr-x</span> <span class="tag">school</span> <span class="dim">2025</span> <b class="info">bank-sim/</b></p>
+          <p class="ls-desc">A bank simulator with accounts, transfers and interest, covered by unit tests.</p>
+          <p class="ls-foot"><span>java · junit</span> <a>[source]</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CV -->
+    <section class="page" id="resume" aria-labelledby="resume-title">
+      <h2 id="resume-title" class="prompt"><span class="ok">twild@bash</span>:<span class="info">~/resume</span>$ cat resume.md</h2>
+
+      <h3>## experience</h3>
+      <ol class="tl">
+        <li>
+          <span class="when">jun → aug 2026</span>
+          <div>
+            <b>Web developer intern</b> <span class="dim">· Lagoon Labs, Papeete</span>
+            <p>Rebuilt a booking back-office in PHP and wrote the script that deploys it.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2025 → now</span>
+          <div>
+            <b>Freelance</b> <span class="dim">· Tahiti</span>
+            <p>Small websites for local businesses: three delivered so far.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3>## education</h3>
+      <ol class="tl">
+        <li>
+          <span class="when">2024 → now</span>
+          <div>
+            <b>BSc Computer Science · year 2</b> <span class="dim">· Tahiti</span>
+            <p>Systems, networks and software engineering.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3>## skills</h3>
+      <dl class="kv">
+        <div><dt>languages</dt><dd>C · Java · JavaScript · PHP · Python</dd></div>
+        <div><dt>web</dt><dd>HTML · CSS · Node.js · Flask</dd></div>
+        <div><dt>systems</dt><dd>Linux · Docker · Git · Bash</dd></div>
+        <div><dt>data</dt><dd>PostgreSQL · MySQL · Redis</dd></div>
+        <div><dt>security</dt><dd>TryHackMe · Wireshark · Nmap</dd></div>
+      </dl>
+      <p class="actions"><a class="btn" href="/cv.pdf">[ download cv.pdf ]</a></p>
+    </section>
+
+    <!-- Parcours : façon git log -->
+    <section class="page" id="journey" aria-labelledby="journey-title">
+      <h2 id="journey-title" class="prompt"><span class="ok">twild@bash</span>:<span class="info">~/journey</span>$ git log --oneline</h2>
+      <ol class="log">
+        <li><span class="warn">a3f9c21</span> <span class="info">(HEAD → main)</span> <span class="dim">2026-12</span> shipped this portfolio: a terminal with folders to cd into</li>
+        <li><span class="warn">7be04d8</span> <span class="dim">2026-10</span> reached 100 rooms on TryHackMe</li>
+        <li><span class="warn">c51e9a0</span> <span class="dim">2026-08</span> finished internship at Lagoon Labs</li>
+        <li><span class="warn">e82a6c4</span> <span class="dim">2026-03</span> released reef-watch v1.0</li>
+        <li><span class="warn">4d0b1e7</span> <span class="dim">2025-11</span> homelab devbox online</li>
+        <li><span class="warn">b6c3a92</span> <span class="dim">2024-09</span> started BSc Computer Science</li>
+        <li><span class="warn">0000001</span> <span class="dim">2019-06</span> initial commit: first "hello world", in Python</li>
+      </ol>
+    </section>
+
+    <!-- Contact -->
+    <section class="page" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="prompt"><span class="ok">twild@bash</span>:<span class="info">~/contact</span>$ mail twild</h2>
+      <p>Internship, freelance project or a question: write to me and I'll answer within two days.</p>
+      <dl class="kv">
+        <div><dt>email</dt><dd><a href="mailto:contact@wildtamatoa.com">contact@wildtamatoa.com</a></dd></div>
+        <div><dt>github</dt><dd><a>github.com/twild</a></dd></div>
+        <div><dt>linkedin</dt><dd><a>linkedin.com/in/twild</a></dd></div>
+        <div><dt>based in</dt><dd>Tahiti, French Polynesia · UTC−10</dd></div>
+      </dl>
+      <p class="end" aria-hidden="true"><span class="ok">twild@bash</span>:<span class="info">~/contact</span>$ <span class="cursor blink"></span></p>
+    </section>
+
   </main>
 
   <footer>
-    <!-- <ascii-art piece="cloudflare" aria-label="Cloudflare"></ascii-art> --> 
-    © 2026 Wild Tamatoa · designed &amp; built with <a href="https://claude.ai">Claude</a> ·  Powered by <a href="https://cloudflare.com">Cloudflare</a>
+    © 2026 Wild Tamatoa · designed &amp; built with <a href="https://claude.ai">Claude</a> · Powered by <a href="https://cloudflare.com">Cloudflare</a>
   </footer>
+
 
 </body>
 </html>
