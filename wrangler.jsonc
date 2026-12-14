@@ -1,0 +1,13 @@
+// Déploiement du site : Workers Builds lance « npx wrangler deploy » à chaque push sur main.
+// Les domaines wildtamatoa.com et www sont branchés dans le tableau de bord Cloudflare, pas ici.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  // le site est la racine du dépôt ; .assetsignore retire ce qui n'est pas le site
+  "assets": {
+    "directory": "."
+  }
+}
