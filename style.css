@@ -219,6 +219,8 @@ footer a:hover {
 @media (pointer: coarse) { .screen .l:has(> button[data-cat]) { padding: 6px 0; } }   /* cibles assez grandes au doigt */
 .screen .in { padding-left: 2ch; }   /* retrait gardé quand la ligne passe à la suivante */
 .screen .logo { color: #7ee787; }
+.fetch { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 3ch; }   /* fastfetch */
+.fetch-info { flex: 1 1 31ch; }
 
 /* le vrai champ est invisible : on voit le texte tapé (.typed) et le curseur bloc de l'intro */
 .cmdline { position: relative; }

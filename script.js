@@ -83,6 +83,10 @@ function runBoot(boot) {
       }
     } else if (name === "ls" || name === "ll") {
       copy(boot.querySelectorAll("nav .l"));
+    } else if (name === "fastfetch") {
+      const fetch = boot.querySelector(".fetch").cloneNode(true);
+      fetch.querySelectorAll(".l").forEach((l) => l.classList.add("on"));
+      out.append(fetch);
     } else if (name === "cd") {
       const dir = args[0];
       if (dir && !["~", ".", ".."].includes(dir)) {
@@ -92,7 +96,7 @@ function runBoot(boot) {
       boot.querySelectorAll(".screen .l:not(.cmdline)").forEach((l) => l.classList.remove("on"));
     } else if (name) {
       if (name !== "help") print(`bash: ${name}: command not found`);
-      print(`try: ll, cat ${files[0]}, clear`, "dim");
+      print(`try: ll, cat ${files[0]}, fastfetch, clear`, "dim");
     }
   };
 

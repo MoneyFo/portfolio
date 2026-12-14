@@ -26,12 +26,11 @@
        ====================================================================== -->
   <div id="boot" class="boot-screen" aria-label="Terminal">
     <div class="screen">
-      <div class="l" data-wait="0"></div>
-      <div class="l" data-wait="0">orbit-os 4.2 LTS <span class="info">devbox</span> <span class="dim">tty1</span></div>
-      <div class="l" data-wait="0"></div>
-      <div class="l" data-wait="0.6">devbox login: <span class="type ok" data-speed="0.22">twild</span></div>
-      <div class="l" data-wait="0.6">Password: </div>
-      <div class="l dim" data-wait="1.4">Last login: Sat Oct 17 22:14:09 2026 from 10.0.4.12</div>
+      <!-- le terminal du visiteur, qui se connecte en ssh -->
+      <div class="l" data-wait="0.3"><span class="ok">you@home</span>:<span class="info">~</span>$ <span class="type" data-speed="0.08">ssh twild@10.10.0.5:25565</span></div>
+      <div class="l" data-wait="0.8">twild@10.10.0.5's password: </div>
+      <!-- le terminal de twild, une fois connecté -->
+      <div class="l" data-wait="1.4">Welcome to orbit-os 4.2 LTS (GNU/Linux 6.8.0-orbit x86_64)</div>
       <div class="l" data-wait="0"></div>
       <div class="l" data-wait="0"> * Built with:  <a href="https://claude.ai">claude.ai</a></div>
       <div class="l" data-wait="0"> * Hosted on:   <a href="https://cloudflare.com">cloudflare.com</a></div>
@@ -39,9 +38,34 @@
       <div class="l" data-wait="0"></div>
       <div class="l" data-wait="0"><span class="dim">  System load: </span>0.42<span class="dim">     Processes:    </span>318</div>
       <div class="l" data-wait="0"><span class="dim">  Usage of /:  </span>41.7% of 915GB<span class="dim">  Users logged in: </span>1</div>
-      <div class="l" data-wait="0"><span class="dim">  Memory usage: </span>12%<span class="dim">          IPv4 address: </span>10.0.4.27</div>
+      <div class="l" data-wait="0"><span class="dim">  Memory usage: </span>12%<span class="dim">          IPv4 address: </span>10.10.0.5</div>
       <div class="l" data-wait="0"></div>
       <div class="l" data-wait="0">  <span class="warn">3 updates</span><span class="dim"> can be applied immediately.</span></div>
+      <div class="l" data-wait="0"></div>
+      <div class="l dim" data-wait="0">Last login: Sat Oct 17 22:14:09 2026 from 10.0.4.12</div>
+      <div class="l" data-wait="0.4"><span class="ok">twild@bash</span>:<span class="info">~</span>$ <span class="type" data-speed="0.1">fastfetch</span></div>
+      <!-- fastfetch : le logo à gauche, les infos à droite (ou dessous sur un écran étroit) -->
+      <div class="fetch">
+        <div class="l logo" data-wait="0.3">██████████  ██      ██
+    ██      ██      ██
+    ██      ██  ██  ██
+    ██      ████  ████
+    ██      ██      ██</div>
+        <div class="fetch-info">
+          <div class="l" data-wait="0"><b class="ok">twild</b>@<b class="ok">bash</b></div>
+          <div class="l" data-wait="0">----------</div>
+          <div class="l" data-wait="0"><b class="ok">OS</b>: orbit-os 4.2 LTS x86_64</div>
+          <div class="l" data-wait="0"><b class="ok">Host</b>: Tahiti, French Polynesia</div>
+          <div class="l" data-wait="0"><b class="ok">Kernel</b>: BSc CS, year 2</div>
+          <div class="l" data-wait="0"><b class="ok">Uptime</b>: 7 years of coding</div>
+          <div class="l" data-wait="0"><b class="ok">Packages</b>: 6 projects</div>
+          <div class="l" data-wait="0"><b class="ok">Shell</b>: bash 5.2</div>
+          <div class="l" data-wait="0"><b class="ok">Langs</b>: C, Java, JS, PHP, Python</div>
+          <div class="l" data-wait="0"><b class="ok">Status</b>: open to internships</div>
+          <div class="l" data-wait="0"></div>
+          <div class="l" data-wait="0"><span class="faint">███</span><span class="err">███</span><span class="ok">███</span><span class="warn">███</span><span class="info">███</span><span class="dim">███</span><span>███</span></div>
+        </div>
+      </div>
       <div class="l" data-wait="0"></div>
       <div class="l" data-wait="0.4"><span class="ok">twild@bash</span>:<span class="info">~</span>$ <span class="type" data-speed="0.12">ll</span></div>
       <div class="l" data-wait="0.3">total 20</div>
@@ -69,19 +93,8 @@
        ====================================================================== -->
 
   <template id="file-about">
-    <div class="l logo">██████████  ██      ██
-    ██      ██      ██
-    ██      ██  ██  ██
-    ██      ████  ████
-    ██      ██      ██</div>
-    <div class="l"></div>
     <div class="l"><b>Wild Tamatoa</b> <span class="dim">(twild)</span></div>
     <div class="l dim">web &amp; systems developer · computer science student</div>
-    <div class="l"></div>
-    <div class="l"><span class="ok">location</span>   Tahiti, French Polynesia <span class="dim">(UTC−10)</span></div>
-    <div class="l"><span class="ok">studies </span>   BSc Computer Science, year 2</div>
-    <div class="l"><span class="ok">speaks  </span>   C · Java · JavaScript · PHP · Python</div>
-    <div class="l"><span class="ok">status  </span>   <span class="ok">●</span> open to internships, summer 2027</div>
     <div class="l"></div>
     <div class="l">I'm a second-year computer science student in Tahiti. I like small, fast software: command-line tools, websites without a build step, and the homelab you just logged into.</div>
     <div class="l"></div>
