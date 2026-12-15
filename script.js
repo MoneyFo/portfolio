@@ -18,6 +18,7 @@ function runBoot(boot) {
   const cmdline = boot.querySelector(".cmdline");
   const ps1 = boot.querySelector(".ps1");
   const typed = boot.querySelector(".typed");   // ce qu'on voit du champ, lui invisible
+  const win = boot.querySelector(".window");
   const files = [...boot.querySelectorAll("nav [data-cat]")].map((b) => b.dataset.cat);
   const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
   const cursor = document.createElement("span");
@@ -30,7 +31,7 @@ function runBoot(boot) {
     if (matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
   };
 
-  // fin de l'animation, ou saut : tout afficher et attendre une commande
+  // fin de l'animation (tout de suite si le visiteur réduit les animations) : tout afficher, attendre une commande
   let done = false;
   const ready = () => {
     if (done) return;
@@ -43,21 +44,54 @@ function runBoot(boot) {
     screen.scrollTop = screen.scrollHeight;
     focus();
   };
-  boot.querySelector(".boot-skip").addEventListener("click", ready);
 
-  // un clic sur un fichier lance « cat » ; ailleurs, une fois prêt, il donne la main au clavier
-  let wasDone = false;
-  boot.addEventListener("pointerdown", () => { wasDone = done; ready(); });
-  boot.addEventListener("click", (e) => {
-    const file = e.target.closest("[data-cat]");
-    if (file) exec(`cat ${file.dataset.cat}`);
-    else if (wasDone && !e.target.closest("a, button")) input.focus({ preventScroll: true });
+  // la page s'ouvre sur le bureau : un double-clic sur l'icône (un toucher, Entrée) ouvre le terminal
+  win.hidden = true;   // sans JavaScript, le terminal reste ouvert
+  boot.querySelector(".desk-icon").addEventListener("click", (e) => {
+    if (e.detail === 1 && matchMedia("(pointer: fine)").matches) return;   // souris : un clic sélectionne seulement
+    if (!win.hidden) return;
+    win.hidden = false;
+    start();
   });
 
-  // une touche saute l'animation ; ensuite, une lettre tapée hors de tout retourne à l'invite
+  // une fois l'intro finie : un clic sur un fichier lance « cat », ailleurs il donne la main au clavier
+  win.addEventListener("click", (e) => {
+    if (!done) return;   // l'intro va toujours jusqu'au bout
+    const file = e.target.closest("[data-cat]");
+    if (file) exec(`cat ${file.dataset.cat}`);
+    else if (!e.target.closest("a, button, .titlebar")) input.focus({ preventScroll: true });
+  });
+
+  // la fenêtre se déplace en tirant sa barre de titre, sans sortir de l'écran
+  const bar = boot.querySelector(".titlebar");
+  let pos = { x: 0, y: 0 };
+  bar.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();   // pas de sélection de texte pendant le glissement
+    bar.setPointerCapture(e.pointerId);
+    const r = win.getBoundingClientRect();
+    const left = r.left - pos.x, top = r.top - pos.y;   // place de la fenêtre non déplacée
+    const grab = { x: e.clientX - pos.x, y: e.clientY - pos.y };
+    const clamp = (v, min, max) => Math.min(Math.max(v, min), Math.max(min, max));
+    const move = (e) => {
+      pos = {
+        x: clamp(e.clientX - grab.x, -left, innerWidth - left - r.width),
+        y: clamp(e.clientY - grab.y, -top, innerHeight - top - r.height),
+      };
+      win.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+    };
+    bar.addEventListener("pointermove", move);
+    bar.addEventListener("lostpointercapture", () => {   // relâché ou interrompu
+      bar.removeEventListener("pointermove", move);
+      if (done) focus();
+    }, { once: true });
+  });
+  addEventListener("resize", () => { pos = { x: 0, y: 0 }; win.style.transform = ""; });   // recentrée
+
+  // une fois l'intro finie, une lettre tapée hors de tout retourne à l'invite
   addEventListener("keydown", (e) => {
-    if (!done) ready();
-    else if (e.target === document.body && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) focus();
+    if (!done) return;
+    if (e.target === document.body && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) focus();
   });
 
   // une ligne de sortie ; ce que tape le visiteur reste du texte, jamais du HTML
@@ -127,40 +161,41 @@ function runBoot(boot) {
     exec(cmd);
   });
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    ready();
-    return;
-  }
+  // l'intro, lancée à l'ouverture de la fenêtre
+  const start = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ready();
+      return;
+    }
 
-  (async () => {
-    let first = true;
-    for (const line of screen.querySelectorAll(".l")) {
-      // temps d'attente : data-wait, sinon un petit délai irrégulier
-      const wait = line.dataset.wait !== undefined
-        ? parseFloat(line.dataset.wait)
-        : (first ? 0 : 0.08 + Math.random() * 0.22);
-      first = false;
-      await sleep(wait);
-      if (done) return;
+    (async () => {
+      let first = true;
+      for (const line of screen.querySelectorAll(".l")) {
+        // temps d'attente : data-wait, sinon un petit délai irrégulier
+        const wait = line.dataset.wait !== undefined
+          ? parseFloat(line.dataset.wait)
+          : (first ? 0 : 0.08 + Math.random() * 0.22);
+        first = false;
+        await sleep(wait);
 
-      // texte tapé : on le vide, on affiche la ligne, puis on le retape
-      const typedSpans = [...line.querySelectorAll(".type")];
-      typedSpans.forEach((el) => { el.textContent = ""; });
-      line.classList.add("on");
-      line.append(cursor);
-      screen.scrollTop = screen.scrollHeight;       // garde les dernières lignes à l'écran
-      for (const el of typedSpans) {
-        el.after(cursor);
-        const speed = parseFloat(el.dataset.speed || "0.07");
-        for (const ch of el.dataset.text) {
-          await sleep(speed);
-          if (done) return;
-          el.textContent += ch;
+        // texte tapé : on le vide, on affiche la ligne, puis on le retape
+        const typedSpans = [...line.querySelectorAll(".type")];
+        typedSpans.forEach((el) => { el.textContent = ""; });
+        line.classList.add("on");
+        line.append(cursor);
+        screen.scrollTop = screen.scrollHeight;       // garde les dernières lignes à l'écran
+        for (const el of typedSpans) {
+          el.after(cursor);
+          const speed = parseFloat(el.dataset.speed || "0.07");
+          for (const ch of el.dataset.text) {
+            await sleep(speed);
+                el.textContent += ch;
+          }
         }
       }
-    }
-    ready();
-  })();
+      ready();
+    })();
+  };
 }
 
 /* Last login, comme ssh : la date et l'IP de la visite précédente de ce navigateur.

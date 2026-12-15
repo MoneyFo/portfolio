@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>twild</title>
   <meta name="theme-color" content="#09090b">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/script.js"></script>
 </head>
@@ -25,6 +25,10 @@
        clic ; leur contenu est dans les <template id="file-…"> plus bas.
        ====================================================================== -->
   <div id="boot" class="boot-screen" aria-label="Terminal">
+   <!-- le bureau : un double-clic sur l'icône (un toucher au doigt, Entrée au clavier) ouvre le terminal -->
+   <button class="desk-icon" type="button"><img src="/images/terminal.png" alt="" width="64" height="64"><span class="desk-label">Terminal</span></button>
+   <div class="window">
+    <div class="titlebar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="title">admin — ssh twild@10.10.0.5 — 80×24</span></div>
     <div class="screen">
       <!-- le terminal du visiteur, qui se connecte en ssh -->
       <div class="l" data-wait="0.3"><span class="ok">admin@home</span>:<span class="info">~</span>$ <span class="type" data-speed="0.08">ssh twild@10.10.0.5:25565</span></div>
@@ -43,9 +47,9 @@
       <div class="l" data-wait="0"></div>
       <div class="l dim" id="last-login" data-wait="0">Last login: Sat Oct 17 22:14:09 2026 from 10.0.4.12</div>
       <div class="l" data-wait="0.4"><span class="ok">twild@bash</span>:<span class="info">~</span>$ <span class="type" data-speed="0.1">fastfetch</span></div>
-      <!-- fastfetch : le chat (cat.jpg) à gauche, les infos à droite (ou dessous sur un écran étroit) -->
+      <!-- fastfetch : le chat (images/cat.jpg) à gauche, les infos à droite (ou dessous sur un écran étroit) -->
       <div class="fetch">
-        <div class="l logo" data-wait="0.3"><img src="/cat.jpg" alt="" width="360" height="360"></div>
+        <div class="l logo" data-wait="0.3"><img src="/images/cat.jpg" alt="" width="360" height="360"></div>
         <div class="fetch-info">
           <div class="l" data-wait="0"><b class="ok">twild</b>@<b class="ok">bash</b></div>
           <div class="l" data-wait="0">----------</div>
@@ -77,9 +81,9 @@
       <label class="l cmdline" data-wait="0"><span class="ps1"><span class="ok">twild@bash</span>:<span class="info">~</span>$ </span><span class="typed" aria-hidden="true"></span><input id="cmd" type="text" aria-label="Command, for example cat about" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
     </div>
 
-    <button class="boot-skip" type="button">skip ›</button>
+   </div>
   </div>
-  <noscript><style>.screen .l { display: block; } .screen label, .boot-skip { display: none; }</style></noscript>
+  <noscript><style>.screen .l { display: block; } .screen label, .desk-icon { display: none; }</style></noscript>
 
   <!-- ======================================================================
        Contenu des fichiers, affiché par « cat ».
